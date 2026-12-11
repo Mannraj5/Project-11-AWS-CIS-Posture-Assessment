@@ -32,6 +32,20 @@ and set up a weekly scan in GitHub Actions with OIDC so the result is a trend.
 
 **Client report:** [docs/report.md](docs/report.md): a one-page summary for a manager, then the detail for an engineer.
 
+## Evidence
+
+Screenshots from the lab session on 11 December 2026. Email addresses and account IDs are
+blurred; the originals stay on my PC.
+
+| # | What it shows |
+|---|---------------|
+| [01](evidence/01-permission-set-review.png) | The scan permission set: AWS managed `SecurityAudit` and `ViewOnlyAccess` only, no inline policy, 4-hour sessions |
+| [02](evidence/02-audit-assignments.png) | Read-only access given to one administrator in all three accounts |
+| [03](evidence/03-admin-temporary-grant.png) | Temporary Admin for the Terraform fixes, granted in all three accounts |
+| [04](evidence/04-admin-removed-all-accounts.png) | The same Admin access removed from all three accounts the same day |
+| [Chart](results/before-after.png) | Pass rate per CIS section, before and after |
+| [Weekly run](https://github.com/Mannraj5/Project-11-AWS-CIS-Posture-Assessment/actions/runs/48723966047) | First weekly scan in GitHub Actions: OIDC into all three accounts, results on the `scan-history` branch |
+
 ## How it works
 
 ```mermaid
