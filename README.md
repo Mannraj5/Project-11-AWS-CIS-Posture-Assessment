@@ -30,6 +30,8 @@ and set up a weekly scan in GitHub Actions with OIDC so the result is a trend.
 
 ![Pass rate per CIS section, before and after](results/before-after.png)
 
+**Client report:** [docs/report.md](docs/report.md): a one-page summary for a manager, then the detail for an engineer.
+
 ## How it works
 
 ```mermaid

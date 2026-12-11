@@ -208,8 +208,11 @@ risks:
     decision: accept
     reason: >-
       MFA Delete can only be turned on by the root user with the CLI, which conflicts with
-      R-01 (no root use). Versioning is on, and the SCP denies deleting or stopping the trail
-      in member accounts.
+      R-01 (no root use). Compensating controls: CloudTrail log file validation is on (a
+      deleted or changed log file shows up in the digest), and the SCP denies deleting or
+      stopping the trail from member accounts. Versioning is on for the Terraform state
+      bucket but off for the CloudTrail bucket; turning it on is a recommended follow-up
+      in docs/report.md.
     review: 2027-03-11
     status: open
 
