@@ -51,22 +51,25 @@ module "baseline_mgmt" {
   source    = "../modules/account-baseline"
   providers = { aws = aws.mgmt }
 
-  owner   = var.owner
-  regions = var.regions["mgmt"]
+  owner                      = var.owner
+  regions                    = var.regions["mgmt"]
+  support_trusted_account_id = var.mgmt_account_id
 }
 
 module "baseline_dev" {
   source    = "../modules/account-baseline"
   providers = { aws = aws.dev }
 
-  owner   = var.owner
-  regions = var.regions["dev"]
+  owner                      = var.owner
+  regions                    = var.regions["dev"]
+  support_trusted_account_id = var.mgmt_account_id
 }
 
 module "baseline_prod" {
   source    = "../modules/account-baseline"
   providers = { aws = aws.prod }
 
-  owner   = var.owner
-  regions = var.regions["prod"]
+  owner                      = var.owner
+  regions                    = var.regions["prod"]
+  support_trusted_account_id = var.mgmt_account_id
 }

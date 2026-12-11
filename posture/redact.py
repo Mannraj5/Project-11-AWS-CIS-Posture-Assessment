@@ -14,7 +14,7 @@ ALLOWED_ACCOUNTS = {"111111111111", "222222222222", "333333333333", "12345678901
 ALLOWED_EMAIL_DOMAINS = {"example.com", "example.org", "noreply.github.com"}
 
 PATTERNS = {
-    "account_id": re.compile(r"(?<![\d.])\d{12}(?![\d.])"),
+    "account_id": re.compile(r"(?<!\d)(?<!\d\.)\d{12}(?!\d)(?!\.\d)"),  # a full stop after it is still a match
     "email": re.compile(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}"),
     "ipv4": re.compile(r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])"),
     "access_key": re.compile(r"\b(AKIA|ASIA)[A-Z0-9]{16}\b"),

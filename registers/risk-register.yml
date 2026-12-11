@@ -1,10 +1,245 @@
-# Risk register for the CIS AWS Foundations Benchmark assessment.
-# Filled in after the first scan (docs/assessment-plan.md, step 3). One entry per finding,
-# which can cover several CIS requirements and accounts.
+# Risk register for the CIS AWS Foundations Benchmark v7.0 assessment.
+# Source: before scan 2026-12-11 (results/scans/2026-12-11-before.json), Prowler 5.54.0.
+# One entry per finding; an entry can cover several CIS requirements and accounts.
 #
 # Fields: id, finding, cis (requirement IDs), accounts (mgmt/dev/prod), likelihood and
-# impact (Low/Medium/High), rating (computed: python -m posture register checks it),
-# e8 (Essential Eight strategy or none), ism (ISM guideline), owner,
-# decision (fix | schedule | accept | not-applicable), due (fix/schedule),
+# impact (Low/Medium/High), rating (likelihood x impact, checked by
+# python -m posture register), e8 (Essential Eight strategy or none), ism (ISM guideline),
+# owner, decision (fix | schedule | accept | not-applicable), due (fix/schedule),
 # reason + review (accept), reason (not-applicable), status (open | done).
-risks: []
+risks:
+  - id: R-01
+    finding: Management account root user used for day-to-day console work
+    cis: ["2.7"]
+    accounts: [mgmt]
+    likelihood: Medium
+    impact: High
+    rating: High
+    e8: Restrict administrative privileges
+    ism: Guidelines for System Hardening (authentication hardening)
+    owner: Cloud administrator
+    decision: fix
+    due: 2026-12-18
+    status: open
+    remediation: >-
+      Process change. Console work in the management account goes through the IAM Identity
+      Center access portal as alex.admin, with a permission set assigned for the task and
+      removed afterwards. Root is kept for break-glass only (passkey, centralised root access).
+
+  - id: R-02
+    finding: IAM password policy below CIS (length under 14, no reuse prevention)
+    cis: ["2.8", "2.9"]
+    accounts: [mgmt, dev, prod]
+    likelihood: Low
+    impact: Medium
+    rating: Low
+    e8: none
+    ism: Guidelines for System Hardening (authentication hardening)
+    owner: Cloud administrator
+    decision: fix
+    due: 2026-12-20
+    status: open
+    remediation: Terraform, modules/account-baseline (iam_password_policy). There are no IAM users today, so this only guards against one being created later.
+
+  - id: R-03
+    finding: IAM Access Analyzer not enabled, so resources shared outside the account go unnoticed
+    cis: ["2.18"]
+    accounts: [mgmt, dev, prod]
+    likelihood: Medium
+    impact: Medium
+    rating: Medium
+    e8: none
+    ism: Guidelines for System Monitoring
+    owner: Cloud administrator
+    decision: fix
+    due: 2026-12-20
+    status: open
+    remediation: Terraform, modules/account-baseline (access_analyzer), Sydney. Other Regions are blocked by the region-deny SCP in member accounts.
+
+  - id: R-04
+    finding: No account-level S3 Block Public Access; one bucket policy mistake could expose logs or state
+    cis: ["3.1.4"]
+    accounts: [mgmt, dev]
+    likelihood: Medium
+    impact: High
+    rating: High
+    e8: none
+    ism: Guidelines for Data Transfers
+    owner: Cloud administrator
+    decision: fix
+    due: 2026-12-20
+    status: open
+    remediation: Terraform, modules/account-baseline (s3_account_public_access_block). Applied to prod as well for consistency.
+
+  - id: R-05
+    finding: No IAM role for managing AWS Support incidents
+    cis: ["2.15"]
+    accounts: [mgmt, dev, prod]
+    likelihood: Low
+    impact: Low
+    rating: Low
+    e8: none
+    ism: Guidelines for Cyber Security Incidents
+    owner: Cloud administrator
+    decision: fix
+    due: 2026-12-20
+    status: open
+    remediation: Terraform, modules/account-baseline (support_role), AWSSupportAccess, assumable from the management account only.
+
+  - id: R-06
+    finding: CloudTrail log bucket accepts requests over plain HTTP
+    cis: ["3.1.1"]
+    accounts: [mgmt]
+    likelihood: Low
+    impact: Medium
+    rating: Low
+    e8: none
+    ism: Guidelines for Cryptography
+    owner: Cloud administrator
+    decision: fix
+    due: 2026-12-20
+    status: open
+    remediation: Console. One Deny statement (aws:SecureTransport false) added to the bucket policy. The bucket belongs to the identity lab and is not managed by this Terraform.
+
+  - id: R-07
+    finding: OrganizationAccountAccessRole in member accounts has AdministratorAccess
+    cis: ["2.14"]
+    accounts: [dev, prod]
+    likelihood: Low
+    impact: High
+    rating: Medium
+    e8: Restrict administrative privileges
+    ism: Guidelines for System Hardening
+    owner: Cloud administrator
+    decision: accept
+    reason: >-
+      Created by AWS Organizations as the recovery path from the management account into a
+      member account if IAM Identity Center fails. Only principals in the management account
+      can assume it, nobody uses it day to day, and CloudTrail plus the detection lab's
+      guardrail rule record its use. Removing it would leave no way back in if SSO broke.
+    review: 2027-03-11
+    status: open
+
+  - id: R-08
+    finding: No CloudWatch metric filters or alarms for CIS monitoring events (root use, sign-in without MFA, IAM, CloudTrail, Organizations, network and KMS changes)
+    cis: ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.9", "5.10", "5.11", "5.12", "5.13", "5.14", "5.15"]
+    accounts: [mgmt, dev, prod]
+    likelihood: Medium
+    impact: Medium
+    rating: Medium
+    e8: Restrict administrative privileges
+    ism: Guidelines for System Monitoring (event logging and monitoring)
+    owner: Security operations
+    decision: accept
+    reason: >-
+      Compensating control: the detection-as-code project runs tested Sigma/ES|QL rules over
+      this organisation's CloudTrail for root sign-in, console sign-in without MFA, CloudTrail
+      tampering, IAM access key creation, guardrail (SCP and permission set) changes and
+      activity outside Sydney. Caveat: that SIEM runs on demand, not 24/7, so alerts are not
+      real time. Network, KMS and Config alarms have no equivalent rule; the lab has no VPC
+      workloads or customer KMS keys.
+    review: 2027-03-11
+    status: open
+
+  - id: R-09
+    finding: AWS Config and AWS Security Hub not enabled
+    cis: ["4.3", "5.16"]
+    accounts: [mgmt, dev, prod]
+    likelihood: Medium
+    impact: Medium
+    rating: Medium
+    e8: none
+    ism: Guidelines for System Monitoring
+    owner: Cloud administrator
+    decision: accept
+    reason: >-
+      Both bill per configuration item, rule evaluation or finding, which breaks the lab's
+      US$0 budget. This assessment (Prowler, weekly in GitHub Actions) covers the same CIS
+      checks for free. A production client should enable both, delegated to a security account.
+    review: 2027-03-11
+    status: open
+
+  - id: R-10
+    finding: CloudTrail logs encrypted with S3 managed keys, not a customer managed KMS key
+    cis: ["4.5"]
+    accounts: [mgmt, dev, prod]
+    likelihood: Low
+    impact: Medium
+    rating: Low
+    e8: none
+    ism: Guidelines for Cryptography
+    owner: Cloud administrator
+    decision: accept
+    reason: >-
+      Logs are already encrypted at rest (SSE-S3) and the bucket is private. A KMS key adds
+      about US$1 a month plus key policy work for every log reader; the benefit (a separate
+      decrypt permission) is small with a single administrator.
+    review: 2027-03-11
+    status: open
+
+  - id: R-11
+    finding: No CloudTrail data events for S3 object reads and writes
+    cis: ["4.8", "4.9"]
+    accounts: [mgmt, dev]
+    likelihood: Low
+    impact: Medium
+    rating: Low
+    e8: none
+    ism: Guidelines for System Monitoring (event logging and monitoring)
+    owner: Cloud administrator
+    decision: accept
+    reason: >-
+      Data events are billed per event. The only buckets hold CloudTrail logs and Terraform
+      state, with no client data, and bucket-level changes are already logged as management
+      events.
+    review: 2027-03-11
+    status: open
+
+  - id: R-12
+    finding: MFA Delete not enabled on S3 buckets
+    cis: ["3.1.2"]
+    accounts: [mgmt, dev]
+    likelihood: Low
+    impact: Medium
+    rating: Low
+    e8: Regular backups
+    ism: Guidelines for System Management
+    owner: Cloud administrator
+    decision: accept
+    reason: >-
+      MFA Delete can only be turned on by the root user with the CLI, which conflicts with
+      R-01 (no root use). Versioning is on, and the SCP denies deleting or stopping the trail
+      in member accounts.
+    review: 2027-03-11
+    status: open
+
+  - id: R-13
+    finding: No server access logging on the CloudTrail bucket
+    cis: ["4.4"]
+    accounts: [mgmt]
+    likelihood: Low
+    impact: Low
+    rating: Low
+    e8: none
+    ism: Guidelines for System Monitoring (event logging and monitoring)
+    owner: Cloud administrator
+    decision: accept
+    reason: >-
+      Needs a second log bucket. Bucket policy and configuration changes are already in
+      CloudTrail, and the bucket is readable only by one permission set.
+    review: 2027-03-11
+    status: open
+
+  - id: R-14
+    finding: Amazon Bedrock model invocation logging disabled
+    cis: ["7.4.2"]
+    accounts: [mgmt, dev, prod]
+    likelihood: Low
+    impact: Low
+    rating: Low
+    e8: none
+    ism: Guidelines for System Monitoring
+    owner: Cloud administrator
+    decision: not-applicable
+    reason: Amazon Bedrock is not used in any account. To revisit if an AI workload is added.
+    status: open

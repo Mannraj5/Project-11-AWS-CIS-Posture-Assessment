@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-11",
+  "label": "before-e8",
+  "framework": "asd_essential_eight_aws",
+  "prowler": "5.54.0",
+  "regions": [
+    "ap-southeast-2"
+  ],
+  "organisation": {
+    "pass_rate": 14.3,
+    "pass": 2,
+    "fail": 12
+  },
+  "accounts": {
+    "mgmt": {
+      "pass_rate": 14.3,
+      "requirements": {
+        "pass": 2,
+        "fail": 12,
+        "manual": 24
+      },
+      "findings": {
+        "pass": 25,
+        "fail": 14
+      },
+      "sections": {
+        "1 Patch applications": {
+          "pass": 0,
+          "fail": 3,
+          "manual": 3,
+          "pass_rate": 0.0
+        },
+        "2 Patch operating systems": {
+          "pass": 0,
+          "fail": 4,
+          "manual": 0,
+          "pass_rate": 0.0
+        },
+        "3 Multi-factor authentication": {
+          "pass": 1,
+          "fail": 1,
+          "manual": 3,
+          "pass_rate": 50.0
+        },
+        "4 Restrict administrative privileges": {
+          "pass": 1,
+          "fail": 1,
+          "manual": 5,
+          "pass_rate": 50.0
+        },
+        "5 Application control": {
+          "pass": 0,
+          "fail": 0,
+          "manual": 3,
+          "pass_rate": null
+        },
+        "6 Restrict Microsoft Office macros": {
+          "pass": 0,
+          "fail": 0,
+          "manual": 4,
+          "pass_rate": null
+        },
+        "7 User application hardening": {
+          "pass": 0,
+          "fail": 0,
+          "manual": 4,
+          "pass_rate": null
+        },
+        "8 Regular backups": {
+          "pass": 0,
+          "fail": 3,
+          "manual": 2,
+          "pass_rate": 0.0
+        }
+      },
+      "status": {
+        "E8-1.1": "FAIL",
+        "E8-1.2": "FAIL",
+        "E8-1.3": "FAIL",
+        "E8-1.4": "MANUAL",
+        "E8-1.7": "MANUAL",
+        "E8-1.9": "MANUAL",
+        "E8-2.1": "FAIL",
+        "E8-2.2": "FAIL",
+        "E8-2.3": "FAIL",
+        "E8-2.4": "FAIL",
+        "E8-3.1": "FAIL",
+        "E8-3.2": "MANUAL",
+        "E8-3.3": "MANUAL",
+        "E8-3.5": "MANUAL",
+        "E8-3.7": "PASS",
+        "E8-4.1": "MANUAL",
+        "E8-4.2": "PASS",
+        "E8-4.3": "MANUAL",
+        "E8-4.4": "FAIL",
+        "E8-4.5": "MANUAL",
+        "E8-4.6": "MANUAL",
+        "E8-4.7": "MANUAL",
+        "E8-5.1": "MANUAL",
+        "E8-5.2": "MANUAL",
+        "E8-5.3": "MANUAL",
+        "E8-6.1": "MANUAL",
+        "E8-6.2": "MANUAL",
+        "E8-6.3": "MANUAL",
+        "E8-6.4": "MANUAL",
+        "E8-7.1": "MANUAL",
+        "E8-7.2": "MANUAL",
+        "E8-7.3": "MANUAL",
+        "E8-7.4": "MANUAL",
+        "E8-8.1": "FAIL",
+        "E8-8.2": "FAIL",
+        "E8-8.3": "FAIL",
+        "E8-8.4": "MANUAL",
+        "E8-8.6": "MANUAL"
+      }
+    },
+    "dev": {
+      "pass_rate": 15.4,
+      "requirements": {
+        "pass": 2,
+        "fail": 11,
+        "manual": 24
+      },
+      "findings": {
+        "pass": 24,
+        "fail": 15
+      },
+      "sections": {
+        "1 Patch applications": {
+          "pass": 0,
+          "fail": 3,
+          "manual": 3,
+          "pass_rate": 0.0
+        },
+        "2 Patch operating systems": {
+          "pass": 0,
+          "fail": 4,
+          "manual": 0,
+          "pass_rate": 0.0
+        },
+        "3 Multi-factor authentication": {
+          "pass": 0,
+          "fail": 1,
+          "manual": 3,
+          "pass_rate": 0.0
+        },
+        "4 Restrict administrative privileges": {
+          "pass": 1,
+          "fail": 1,
+          "manual": 5,
+          "pass_rate": 50.0
+        },
+        "5 Application control": {
+          "pass": 0,
+          "fail": 0,
+          "manual": 3,
+          "pass_rate": null
+        },
+        "6 Restrict Microsoft Office macros": {
+          "pass": 0,
+          "fail": 0,
+          "manual": 4,
+          "pass_rate": null
+        },
+        "7 User application hardening": {
+          "pass": 0,
+          "fail": 0,
+          "manual": 4,
+          "pass_rate": null
+        },
+        "8 Regular backups": {
+          "pass": 1,
+          "fail": 2,
+          "manual": 2,
+          "pass_rate": 33.3
+        }
+      },
+      "status": {
+        "E8-1.1": "FAIL",
+        "E8-1.2": "FAIL",
+        "E8-1.3": "FAIL",
+        "E8-1.4": "MANUAL",
+        "E8-1.7": "MANUAL",
+        "E8-1.9": "MANUAL",
+        "E8-2.1": "FAIL",
+        "E8-2.2": "FAIL",
+        "E8-2.3": "FAIL",
+        "E8-2.4": "FAIL",
+        "E8-3.1": "FAIL",
+        "E8-3.2": "MANUAL",
+        "E8-3.3": "MANUAL",
+        "E8-3.5": "MANUAL",
+        "E8-4.1": "MANUAL",
+        "E8-4.2": "PASS",
+        "E8-4.3": "MANUAL",
+        "E8-4.4": "FAIL",
+        "E8-4.5": "MANUAL",
+        "E8-4.6": "MANUAL",
+        "E8-4.7": "MANUAL",
+        "E8-5.1": "MANUAL",
+        "E8-5.2": "MANUAL",
+        "E8-5.3": "MANUAL",
+        "E8-6.1": "MANUAL",
+        "E8-6.2": "MANUAL",
+        "E8-6.3": "MANUAL",
+        "E8-6.4": "MANUAL",
+        "E8-7.1": "MANUAL",
+        "E8-7.2": "MANUAL",
+        "E8-7.3": "MANUAL",
+        "E8-7.4": "MANUAL",
+        "E8-8.1": "FAIL",
+        "E8-8.2": "PASS",
+        "E8-8.3": "FAIL",
+        "E8-8.4": "MANUAL",
+        "E8-8.6": "MANUAL"
+      }
+    },
+    "prod": {
+      "pass_rate": 9.1,
+      "requirements": {
+        "pass": 1,
+        "fail": 10,
+        "manual": 24
+      },
+      "findings": {
+        "pass": 12,
+        "fail": 13
+      },
+      "sections": {
+        "1 Patch applications": {
+          "pass": 0,
+          "fail": 3,
+          "manual": 3,
+          "pass_rate": 0.0
+        },
+        "2 Patch operating systems": {
+          "pass": 0,
+          "fail": 4,
+          "manual": 0,
+          "pass_rate": 0.0
+        },
+        "3 Multi-factor authentication": {
+          "pass": 0,
+          "fail": 1,
+          "manual": 3,
+          "pass_rate": 0.0
+        },
+        "4 Restrict administrative privileges": {
+          "pass": 1,
+          "fail": 1,
+          "manual": 5,
+          "pass_rate": 50.0
+        },
+        "5 Application control": {
+          "pass": 0,
+          "fail": 0,
+          "manual": 3,
+          "pass_rate": null
+        },
+        "6 Restrict Microsoft Office macros": {
+          "pass": 0,
+          "fail": 0,
+          "manual": 4,
+          "pass_rate": null
+        },
+        "7 User application hardening": {
+          "pass": 0,
+          "fail": 0,
+          "manual": 4,
+          "pass_rate": null
+        },
+        "8 Regular backups": {
+          "pass": 0,
+          "fail": 1,
+          "manual": 2,
+          "pass_rate": 0.0
+        }
+      },
+      "status": {
+        "E8-1.1": "FAIL",
+        "E8-1.2": "FAIL",
+        "E8-1.3": "FAIL",
+        "E8-1.4": "MANUAL",
+        "E8-1.7": "MANUAL",
+        "E8-1.9": "MANUAL",
+        "E8-2.1": "FAIL",
+        "E8-2.2": "FAIL",
+        "E8-2.3": "FAIL",
+        "E8-2.4": "FAIL",
+        "E8-3.1": "FAIL",
+        "E8-3.2": "MANUAL",
+        "E8-3.3": "MANUAL",
+        "E8-3.5": "MANUAL",
+        "E8-4.1": "MANUAL",
+        "E8-4.2": "PASS",
+        "E8-4.3": "MANUAL",
+        "E8-4.4": "FAIL",
+        "E8-4.5": "MANUAL",
+        "E8-4.6": "MANUAL",
+        "E8-4.7": "MANUAL",
+        "E8-5.1": "MANUAL",
+        "E8-5.2": "MANUAL",
+        "E8-5.3": "MANUAL",
+        "E8-6.1": "MANUAL",
+        "E8-6.2": "MANUAL",
+        "E8-6.3": "MANUAL",
+        "E8-6.4": "MANUAL",
+        "E8-7.1": "MANUAL",
+        "E8-7.2": "MANUAL",
+        "E8-7.3": "MANUAL",
+        "E8-7.4": "MANUAL",
+        "E8-8.1": "FAIL",
+        "E8-8.4": "MANUAL",
+        "E8-8.6": "MANUAL"
+      }
+    }
+  }
+}

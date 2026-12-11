@@ -54,8 +54,9 @@ variable "github_owner_id" {
 }
 
 variable "github_repo_id" {
-  description = "Numeric GitHub repo ID: gh api repos/<owner>/<name> --jq .id"
+  description = "Numeric GitHub repo ID: gh api repos/<owner>/<name> --jq .id. Public, not a secret."
   type        = string
+  default     = "1492163304"
 }
 
 variable "owner" {

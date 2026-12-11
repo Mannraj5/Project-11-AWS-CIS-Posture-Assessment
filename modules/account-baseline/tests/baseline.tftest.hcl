@@ -1,7 +1,8 @@
 mock_provider "aws" {}
 
 variables {
-  owner = "manraj"
+  owner                      = "manraj"
+  support_trusted_account_id = "111111111111"
 }
 
 run "all_quick_wins_on_by_default" {
@@ -87,4 +88,28 @@ run "no_regions_rejected" {
   }
 
   expect_failures = [var.regions]
+}
+
+run "support_role_trusts_management_only" {
+  command = plan
+
+  assert {
+    condition     = jsondecode(aws_iam_role.support[0].assume_role_policy).Statement[0].Principal.AWS == "arn:aws:iam::111111111111:root"
+    error_message = "Only the management account may assume the support role."
+  }
+
+  assert {
+    condition     = aws_iam_role_policy_attachment.support[0].policy_arn == "arn:aws:iam::aws:policy/AWSSupportAccess"
+    error_message = "The support role gets AWSSupportAccess only."
+  }
+}
+
+run "support_role_needs_a_valid_account" {
+  command = plan
+
+  variables {
+    support_trusted_account_id = "mgmt"
+  }
+
+  expect_failures = [var.support_trusted_account_id]
 }

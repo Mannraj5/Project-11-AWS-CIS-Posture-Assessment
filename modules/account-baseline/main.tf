@@ -50,3 +50,32 @@ resource "aws_iam_account_password_policy" "this" {
   allow_users_to_change_password = true
   max_password_age               = 0
 }
+
+# CIS 2.15: a role for AWS Support incidents, so nobody needs broader rights to open a
+# case. Only the named trusted account (the management account) can assume it.
+resource "aws_iam_role" "support" {
+  count = var.support_role ? 1 : 0
+
+  name                 = "${var.name_prefix}aws-support"
+  description          = "Manage AWS Support cases (CIS 2.15)"
+  max_session_duration = 3600
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid       = "TrustedAccountOnly"
+      Effect    = "Allow"
+      Principal = { AWS = "arn:aws:iam::${var.support_trusted_account_id}:root" }
+      Action    = "sts:AssumeRole"
+    }]
+  })
+
+  tags = merge(var.tags, { Owner = var.owner })
+}
+
+resource "aws_iam_role_policy_attachment" "support" {
+  count = var.support_role ? 1 : 0
+
+  role       = aws_iam_role.support[0].name
+  policy_arn = "arn:aws:iam::aws:policy/AWSSupportAccess"
+}

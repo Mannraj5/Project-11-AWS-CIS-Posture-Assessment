@@ -41,3 +41,9 @@ def test_scan_tree_skips_raw_scan_output(tmp_path: Path):
 def test_repository_itself_is_clean():
     root = Path(__file__).resolve().parent.parent
     assert scan_tree(root) == []
+
+
+def test_account_id_at_end_of_sentence():
+    # Prowler writes "... configured for the account <id>." (found in the first real scan)
+    assert [k for k, _ in find_leaks(f"not configured for the account {ACCT}.")] == ["account_id"]
+    assert ACCT not in scrub(f"for the account {ACCT}.")

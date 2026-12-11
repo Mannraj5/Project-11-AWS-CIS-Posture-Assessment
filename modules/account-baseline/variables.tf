@@ -39,6 +39,23 @@ variable "iam_password_policy" {
   default     = true
 }
 
+variable "support_role" {
+  description = "Create the AWS Support role (CIS 2.15)."
+  type        = bool
+  default     = true
+}
+
+variable "support_trusted_account_id" {
+  description = "Account allowed to assume the support role (the management account)."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.support_trusted_account_id == null || can(regex("^[0-9]{12}$", var.support_trusted_account_id))
+    error_message = "A 12-digit account ID."
+  }
+}
+
 variable "owner" {
   description = "Owner tag."
   type        = string
