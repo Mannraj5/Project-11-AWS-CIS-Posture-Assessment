@@ -32,6 +32,10 @@ and set up a weekly scan in GitHub Actions with OIDC so the result is a trend.
 
 **Client report:** [docs/report.md](docs/report.md): a one-page summary for a manager, then the detail for an engineer.
 
+## Presentation
+
+[docs/presentation/cis-posture-assessment.pptx](docs/presentation/cis-posture-assessment.pptx): 11 slides, with the narration in the speaker notes. GitHub cannot preview PowerPoint files: open the link and choose **Download raw file**.
+
 ## Evidence
 
 Screenshots from the lab session on 11 December 2026. Email addresses and account IDs are
