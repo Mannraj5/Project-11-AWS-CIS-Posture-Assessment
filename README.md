@@ -44,7 +44,7 @@ blurred; the originals stay on my PC.
 | [03](evidence/03-admin-temporary-grant.png) | Temporary Admin for the Terraform fixes, granted in all three accounts |
 | [04](evidence/04-admin-removed-all-accounts.png) | The same Admin access removed from all three accounts the same day |
 | [Chart](results/before-after.png) | Pass rate per CIS section, before and after |
-| [Weekly run](https://github.com/Mannraj5/Project-11-AWS-CIS-Posture-Assessment/actions/runs/48723966047) | First weekly scan in GitHub Actions: OIDC into all three accounts, results on the `scan-history` branch |
+| [05](evidence/05-weekly-scan-run.png) | [First weekly scan](https://github.com/Mannraj5/Project-11-AWS-CIS-Posture-Assessment/actions/runs/48723966047) in GitHub Actions: three read-only OIDC scans, then the redacted summary published to the `scan-history` branch |
 
 ## How it works
 
