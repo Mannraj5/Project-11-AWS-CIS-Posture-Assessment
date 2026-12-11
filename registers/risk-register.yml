@@ -1,0 +1,10 @@
+# Risk register for the CIS AWS Foundations Benchmark assessment.
+# Filled in after the first scan (docs/assessment-plan.md, step 3). One entry per finding,
+# which can cover several CIS requirements and accounts.
+#
+# Fields: id, finding, cis (requirement IDs), accounts (mgmt/dev/prod), likelihood and
+# impact (Low/Medium/High), rating (computed: python -m posture register checks it),
+# e8 (Essential Eight strategy or none), ism (ISM guideline), owner,
+# decision (fix | schedule | accept | not-applicable), due (fix/schedule),
+# reason + review (accept), reason (not-applicable), status (open | done).
+risks: []

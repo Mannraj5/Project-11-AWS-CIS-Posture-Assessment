@@ -1,0 +1,129 @@
+name: weekly-scan
+
+# Weekly CIS scan of the three accounts with Prowler, so the before/after chart becomes a
+# trend. Runs from main only: the scan roles trust refs/heads/main and nothing else.
+on:
+  schedule:
+    - cron: "0 21 * * 0" # Sunday 21:00 UTC = Monday 08:00 in Melbourne (AEDT)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-scan
+  cancel-in-progress: false
+
+env:
+  CIS_FRAMEWORK: cis_7.0_aws # newest CIS AWS version in Prowler 5.54.0
+  E8_FRAMEWORK: asd_essential_eight_aws
+  REGION: ap-southeast-2
+
+jobs:
+  scan:
+    name: prowler scan (read-only OIDC)
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC token; no AWS keys exist
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        account: [mgmt, dev, prod]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install Prowler (pinned)
+        run: pip install -r requirements-dev.txt
+
+      - name: AWS credentials (OIDC, 1 h, SecurityAudit + ViewOnlyAccess)
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ matrix.account == 'mgmt' && secrets.AWS_SCAN_ROLE_MGMT || matrix.account == 'dev' && secrets.AWS_SCAN_ROLE_DEV || secrets.AWS_SCAN_ROLE_PROD }}
+          role-session-name: gha-prowler-${{ github.run_id }}
+          aws-region: ${{ env.REGION }}
+
+      # The repo is public, so its Actions logs are public. Mask the account ID before
+      # anything can print it, and send Prowler's own output to a file on the runner.
+      - name: Mask the account ID
+        run: echo "::add-mask::$(aws sts get-caller-identity --query Account --output text)"
+
+      - name: Prowler (CIS)
+        run: |
+          mkdir -p scans/raw
+          prowler aws --region "$REGION" --compliance "$CIS_FRAMEWORK" "$E8_FRAMEWORK" \
+            --output-formats csv --output-directory scans/raw --no-banner --ignore-exit-code-3 \
+            > scans/raw/prowler.log 2>&1 || { echo "::error::Prowler failed (log kept on the runner only)"; tail -n 5 scans/raw/prowler.log | sed -E 's/[0-9]{12}/<account-id>/g'; exit 1; }
+          csv=$(ls scans/raw/compliance/*_"$CIS_FRAMEWORK".csv | head -1)
+          python -m posture summarise "${{ matrix.account }}=$csv" --label weekly-${{ matrix.account }} \
+            --prowler-version "$(prowler --version | awk '{print $NF}')" --regions "$REGION"
+
+      - name: Check the summary holds no identifiers
+        run: python -m posture lint results
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: summary-${{ matrix.account }}
+          path: results/scans/*.json
+          retention-days: 7
+
+  publish:
+    name: publish trend (scan-history branch)
+    needs: scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # pushes the redacted summary to the scan-history branch only
+    steps:
+      # Code from main, history from its own branch (created once, see docs/lab-guide.md).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: scan-history
+          path: hist
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - run: pip install -r requirements-dev.txt
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: summary-*
+          path: incoming
+          merge-multiple: true
+
+      - name: Merge the accounts, update history and trend chart
+        env:
+          POSTURE_RESULTS: hist/results
+        run: |
+          python -m posture merge incoming/*.json --label weekly
+          python -m posture history "hist/results/scans/$(date -u +%F)-weekly.json"
+          python -m posture chart-trend
+          python -m posture lint hist
+
+      - name: Push to scan-history
+        working-directory: hist
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          git commit -qm "Weekly CIS scan $(date -u +%F)" || { echo "nothing new"; exit 0; }
+          git push origin HEAD:scan-history
