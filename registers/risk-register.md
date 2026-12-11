@@ -7,11 +7,11 @@ Rating = likelihood x impact (Low 1, Medium 2, High 3): 1-2 Low, 3-4 Medium, 6-9
 | ID | Finding | CIS | Accounts | L | I | Rating | E8 | Decision | Owner | Due / review | Status |
 |----|---------|-----|----------|---|---|--------|----|----------|-------|--------------|--------|
 | R-01 | Management account root user used for day-to-day console work | 2.7 | mgmt | M | H | High | Restrict administrative privileges | fix | Cloud administrator | 2026-12-18 | open |
-| R-02 | IAM password policy below CIS (length under 14, no reuse prevention) | 2.8, 2.9 | mgmt, dev, prod | L | M | Low | none | fix | Cloud administrator | 2026-12-20 | open |
-| R-03 | IAM Access Analyzer not enabled, so resources shared outside the account go unnoticed | 2.18 | mgmt, dev, prod | M | M | Medium | none | fix | Cloud administrator | 2026-12-20 | open |
-| R-04 | No account-level S3 Block Public Access; one bucket policy mistake could expose logs or state | 3.1.4 | mgmt, dev | M | H | High | none | fix | Cloud administrator | 2026-12-20 | open |
-| R-05 | No IAM role for managing AWS Support incidents | 2.15 | mgmt, dev, prod | L | L | Low | none | fix | Cloud administrator | 2026-12-20 | open |
-| R-06 | CloudTrail log bucket accepts requests over plain HTTP | 3.1.1 | mgmt | L | M | Low | none | fix | Cloud administrator | 2026-12-20 | open |
+| R-02 | IAM password policy below CIS (length under 14, no reuse prevention) | 2.8, 2.9 | mgmt, dev, prod | L | M | Low | none | fix | Cloud administrator | 2026-12-20 | done |
+| R-03 | IAM Access Analyzer not enabled, so resources shared outside the account go unnoticed | 2.18 | mgmt, dev, prod | M | M | Medium | none | fix | Cloud administrator | 2026-12-20 | done |
+| R-04 | No account-level S3 Block Public Access; one bucket policy mistake could expose logs or state | 3.1.4 | mgmt, dev | M | H | High | none | fix | Cloud administrator | 2026-12-20 | done |
+| R-05 | No IAM role for managing AWS Support incidents | 2.15 | mgmt, dev, prod | L | L | Low | none | fix | Cloud administrator | 2026-12-20 | done |
+| R-06 | CloudTrail log bucket accepts requests over plain HTTP | 3.1.1 | mgmt | L | M | Low | none | fix | Cloud administrator | 2026-12-20 | done |
 | R-07 | OrganizationAccountAccessRole in member accounts has AdministratorAccess | 2.14 | dev, prod | L | H | Medium | Restrict administrative privileges | accept | Cloud administrator | 2027-03-11 | open |
 | R-08 | No CloudWatch metric filters or alarms for CIS monitoring events (root use, sign-in without MFA, IAM, CloudTrail, Organizations, network and KMS changes) | 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10, 5.11, 5.12, 5.13, 5.14, 5.15 | mgmt, dev, prod | M | M | Medium | Restrict administrative privileges | accept | Security operations | 2027-03-11 | open |
 | R-09 | AWS Config and AWS Security Hub not enabled | 4.3, 5.16 | mgmt, dev, prod | M | M | Medium | none | accept | Cloud administrator | 2027-03-11 | open |

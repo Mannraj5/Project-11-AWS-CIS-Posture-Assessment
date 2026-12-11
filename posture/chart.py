@@ -27,18 +27,18 @@ def pooled_sections(scan: dict) -> dict[str, float | None]:
 def before_after(before: dict, after: dict, out: Path) -> Path:
     b, a = pooled_sections(before), pooled_sections(after)
     names = [n for n in a if a[n] is not None or b.get(n) is not None]
-    labels = [n if len(n) < 28 else n[:26] + "..." for n in names] + ["All sections"]
+    labels = [n if len(n) <= 34 else n[:32] + "..." for n in names] + ["All sections"]
     bv = [b.get(n) or 0 for n in names] + [before["organisation"]["pass_rate"] or 0]
     av = [a.get(n) or 0 for n in names] + [after["organisation"]["pass_rate"] or 0]
 
     fig, ax = plt.subplots(figsize=(9, 0.6 * len(labels) + 1.6), dpi=150)
     y = range(len(labels))
     h = 0.38
-    ax.barh([i + h / 2 for i in y], bv, height=h, color=BEFORE, label=f"Before ({before['date']})")
-    ax.barh([i - h / 2 for i in y], av, height=h, color=AFTER, label=f"After ({after['date']})")
+    ax.barh([i - h / 2 for i in y], bv, height=h, color=BEFORE, label=f"Before ({before['date']})")
+    ax.barh([i + h / 2 for i in y], av, height=h, color=AFTER, label=f"After ({after['date']})")
     for i, (x0, x1) in enumerate(zip(bv, av)):
-        ax.text(x0 + 1, i + h / 2, f"{x0:.0f}%", va="center", fontsize=8, color=INK)
-        ax.text(x1 + 1, i - h / 2, f"{x1:.0f}%", va="center", fontsize=8, color=INK, weight="bold")
+        ax.text(x0 + 1, i - h / 2, f"{x0:.0f}%", va="center", fontsize=8, color=INK)
+        ax.text(x1 + 1, i + h / 2, f"{x1:.0f}%", va="center", fontsize=8, color=INK, weight="bold")
     ax.set_yticks(list(y), labels)
     ax.invert_yaxis()
     ax.set_xlim(0, 110)
@@ -61,7 +61,10 @@ def trend(history_csv: Path, out: Path) -> Path:
     with history_csv.open(encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             if row["pass_rate"]:
-                series.setdefault(row["account"], []).append((row["date"], float(row["pass_rate"])))
+                # Weekly points are labelled by date; one-off scans (before/after) by label too,
+                # so two scans on the same day stay two points.
+                x = row["date"] if row["label"].startswith("weekly") else f"{row['date']} {row['label']}"
+                series.setdefault(row["account"], []).append((x, float(row["pass_rate"])))
     fig, ax = plt.subplots(figsize=(9, 3.6), dpi=150)
     for account, points in sorted(series.items()):
         points.sort()

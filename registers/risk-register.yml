@@ -38,7 +38,7 @@ risks:
     owner: Cloud administrator
     decision: fix
     due: 2026-12-20
-    status: open
+    status: done
     remediation: Terraform, modules/account-baseline (iam_password_policy). There are no IAM users today, so this only guards against one being created later.
 
   - id: R-03
@@ -53,7 +53,7 @@ risks:
     owner: Cloud administrator
     decision: fix
     due: 2026-12-20
-    status: open
+    status: done
     remediation: Terraform, modules/account-baseline (access_analyzer), Sydney. Other Regions are blocked by the region-deny SCP in member accounts.
 
   - id: R-04
@@ -68,7 +68,7 @@ risks:
     owner: Cloud administrator
     decision: fix
     due: 2026-12-20
-    status: open
+    status: done
     remediation: Terraform, modules/account-baseline (s3_account_public_access_block). Applied to prod as well for consistency.
 
   - id: R-05
@@ -83,7 +83,7 @@ risks:
     owner: Cloud administrator
     decision: fix
     due: 2026-12-20
-    status: open
+    status: done
     remediation: Terraform, modules/account-baseline (support_role), AWSSupportAccess, assumable from the management account only.
 
   - id: R-06
@@ -98,7 +98,7 @@ risks:
     owner: Cloud administrator
     decision: fix
     due: 2026-12-20
-    status: open
+    status: done
     remediation: Console. One Deny statement (aws:SecureTransport false) added to the bucket policy. The bucket belongs to the identity lab and is not managed by this Terraform.
 
   - id: R-07

@@ -1,0 +1,9 @@
+date,label,account,pass,fail,manual,pass_rate
+2026-12-11,before,mgmt,14,30,26,31.8
+2026-12-11,before,dev,9,28,27,24.3
+2026-12-11,before,prod,8,24,27,25.0
+2026-12-11,before,organisation,13,31,,29.5
+2026-12-11,after,mgmt,20,24,26,45.5
+2026-12-11,after,dev,14,23,27,37.8
+2026-12-11,after,prod,13,20,27,39.4
+2026-12-11,after,organisation,19,25,,43.2

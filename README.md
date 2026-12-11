@@ -10,7 +10,25 @@ like a consultant (fix, schedule, accept with a reason, or not applicable), mapp
 to the ASD Essential Eight (Prowler's ASD framework plus my own judgement in the register) and the ISM, fixed the quick wins as Terraform, re-scanned,
 and set up a weekly scan in GitHub Actions with OIDC so the result is a trend.
 
-**Results:** _pending the first scan._
+**Results (11 Dec 2026, CIS v7.0, Prowler 5.54.0):**
+
+| | Before | After |
+|---|---|---|
+| Management account | 31.8% | **45.5%** |
+| harbourline-dev | 24.3% | **37.8%** |
+| harbourline-prod | 25.0% | **39.4%** |
+| **Organisation** (passes only if every account passes) | **29.5%** | **43.2%** |
+
+- 33 failing requirements triaged into 14 risks: 6 fixed, 7 accepted with a reason and a
+  review date, 1 not applicable. `python -m posture done` checks that nothing failing is
+  left without a decision.
+- 18 account settings fixed as Terraform across 3 accounts in one reviewed apply; one
+  bucket policy fixed by hand. Cost: US$0.
+- The check caught my own change: the temporary Admin session put a role with
+  AdministratorAccess in the management account (CIS 2.14), and the done check failed
+  until that access was removed.
+
+![Pass rate per CIS section, before and after](results/before-after.png)
 
 ## How it works
 
