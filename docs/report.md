@@ -65,8 +65,9 @@ Actions, without stored keys, so the score is tracked over time.
 1. Read-only permission set `p11-SecurityAudit` (AWS managed `SecurityAudit` and
    `ViewOnlyAccess`) for one named administrator in all three accounts.
 2. Prowler with `--compliance cis_7.0_aws asd_essential_eight_aws`, Sydney plus global
-   services. A Service Control Policy denies every other Region in the member accounts,
-   so other Regions were out of scope (see the assessment plan).
+   services. Other Regions were out of scope (see the assessment plan). The plan assumed a
+   Service Control Policy blocked them in the member accounts; it was not attached at the
+   time (see the correction under Limitations).
 3. Scoring: a requirement passes in an account when every automated finding for it passes,
    and fails if any finding fails. Pass rate = passed / (passed + failed). Manual items
    (26 to 27 per account, mostly the Machine Learning section) are listed, not scored.
@@ -136,6 +137,14 @@ The register maps each CIS risk to the Essential Eight strategy and ISM guidelin
 supports (`e8` and `ism` fields).
 
 ### Limitations
+
+- **Correction (13 December 2026):** this report and the assessment plan described the
+  region-deny SCP as a working control during the scan. It was not attached until
+  12 December 2026, when Project 12's incident response lab found the gap. Two decisions
+  relied on it: R-03 (Access Analyzer in Sydney only) and R-12 (MFA Delete, compensating
+  control). Both hold now that the SCP is attached; between the scan and 12 December they
+  relied on the other controls listed. Dev and prod CloudTrail showed no resources created
+  outside Sydney in that time.
 
 - One Region in scope. A resource created outside Sydney in the management account would
   not be scanned, because the SCP does not apply to the management account. Few people can
