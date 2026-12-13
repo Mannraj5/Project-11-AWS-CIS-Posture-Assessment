@@ -25,6 +25,16 @@ encryption, Access Analyzer) are recorded once in the register as **not applicab
 compensating control: region-deny SCP**, rather than as dozens of findings. The
 management account is not bound by SCPs, so that gap is recorded as its own risk.
 
+**Correction (13 December 2026).** The paragraph above is wrong about the time of the
+scan. The region-deny SCP had been written in Project 8 but was **not attached**; the
+organisation only had `FullAWSAccess` and a leave/close-account deny. Project 12 found this
+on 12 December 2026 when an attack that the SCP should have blocked succeeded, and the SCP
+has been attached since then. So other Regions in dev and prod were open during this
+assessment, and limiting the scan to Sydney was a scope decision, not a technical limit.
+Before attaching the SCP, Project 12 checked the dev and prod CloudTrail logs for calls
+outside Sydney: the only ones were read-only calls from this assessment's Prowler scan and from Access Analyzer, so no
+resources had been created in other Regions.
+
 ## Method
 
 1. **Before scan.** Prowler, CIS framework, each account, read-only session. Raw output

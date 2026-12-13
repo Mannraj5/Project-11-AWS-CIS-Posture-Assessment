@@ -54,7 +54,10 @@ risks:
     decision: fix
     due: 2026-12-20
     status: done
-    remediation: Terraform, modules/account-baseline (access_analyzer), Sydney. Other Regions are blocked by the region-deny SCP in member accounts.
+    remediation: >-
+      Terraform, modules/account-baseline (access_analyzer), Sydney. Other Regions are
+      blocked by the region-deny SCP in member accounts. Correction 2026-12-13: that SCP was
+      only attached on 2026-12-12 (found by Project 12); before then other Regions were open.
 
   - id: R-04
     finding: No account-level S3 Block Public Access; one bucket policy mistake could expose logs or state
@@ -210,7 +213,8 @@ risks:
       MFA Delete can only be turned on by the root user with the CLI, which conflicts with
       R-01 (no root use). Compensating controls: CloudTrail log file validation is on (a
       deleted or changed log file shows up in the digest), and the SCP denies deleting or
-      stopping the trail from member accounts. Versioning is on for the Terraform state
+      stopping the trail from member accounts (attached 2026-12-12; before then this control
+      was missing, see the correction in docs/report.md). Versioning is on for the Terraform state
       bucket but off for the CloudTrail bucket; turning it on is a recommended follow-up
       in docs/report.md.
     review: 2027-03-11
