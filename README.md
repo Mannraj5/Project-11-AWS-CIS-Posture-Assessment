@@ -2,6 +2,10 @@
 
 [![ci](https://github.com/Mannraj5/Project-11-AWS-CIS-Posture-Assessment/actions/workflows/ci.yml/badge.svg)](https://github.com/Mannraj5/Project-11-AWS-CIS-Posture-Assessment/actions/workflows/ci.yml)
 
+**Video walkthrough (6 min):** [youtu.be/HYCIwQMVNFA](https://youtu.be/HYCIwQMVNFA)
+
+[![Video walkthrough: AWS CIS Posture Assessment](https://img.youtube.com/vi/HYCIwQMVNFA/hqdefault.jpg)](https://youtu.be/HYCIwQMVNFA)
+
 **Problem:** a small firm runs three AWS accounts and does not know how they measure
 against the CIS AWS Foundations Benchmark, or which gaps are worth fixing.
 
@@ -34,7 +38,7 @@ and set up a weekly scan in GitHub Actions with OIDC so the result is a trend.
 
 ## Presentation
 
-[docs/presentation/cis-posture-assessment.pptx](docs/presentation/cis-posture-assessment.pptx): 11 slides, with the narration in the speaker notes. GitHub cannot preview PowerPoint files: open the link and choose **Download raw file**.
+[docs/presentation/cis-posture-assessment.pptx](docs/presentation/cis-posture-assessment.pptx): 11 slides, with the narration in the speaker notes. GitHub cannot preview PowerPoint files: open the link and choose **Download raw file**. The recorded version is the [video walkthrough](https://youtu.be/HYCIwQMVNFA).
 
 ## Evidence
 
