@@ -9,6 +9,12 @@
 | Tool | Prowler 5.54.0 (open source), read-only access |
 | Scope | Management account, `harbourline-dev`, `harbourline-prod`; Sydney (`ap-southeast-2`) and global services |
 
+> **Update, 24 December 2026.** The figures in this report are from 11 December. Since then
+> the weekly scans of 14 and 21 December confirmed that the root user fix (R-01) holds, so
+> R-01 is closed. The same scans raised one new risk, R-15: a temporary Admin permission set
+> in the management account, needed for the incident response lab and due to be removed by
+> 12 January 2027. The organisation pass rate is now 45.5%.
+
 ## Part 1: Summary for management
 
 **Overall result.** The organisation met **29.5%** of the automated CIS checks before the
@@ -96,7 +102,7 @@ Outside section 5 the organisation passes 19 of 28 scored requirements (68%).
 
 | ID | Finding | CIS | Rating | Decision | Status |
 |---|---|---|---|---|---|
-| R-01 | Management root user used for daily work | 2.7 | High | Fix (process) | Open, due 18 Dec |
+| R-01 | Management root user used for daily work | 2.7 | High | Fix (process) | Done, confirmed 14 Dec |
 | R-02 | Password policy below CIS | 2.8, 2.9 | Low | Fix (Terraform) | Done |
 | R-03 | IAM Access Analyzer off | 2.18 | Medium | Fix (Terraform) | Done |
 | R-04 | No account-level S3 Block Public Access | 3.1.4 | High | Fix (Terraform) | Done |
