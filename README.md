@@ -32,6 +32,10 @@ and set up a weekly scan in GitHub Actions with OIDC so the result is a trend.
   AdministratorAccess in the management account (CIS 2.14), and the done check failed
   until that access was removed.
 
+- **Since then:** the weekly scans of 14 and 21 December confirmed the root user fix, taking
+  the organisation to 45.5%. They also flagged a temporary Admin permission set in the
+  management account, now in the register as R-15 and due to be removed by 12 January 2027.
+
 ![Pass rate per CIS section, before and after](results/before-after.png)
 
 **Client report:** [docs/report.md](docs/report.md): a one-page summary for a manager, then the detail for an engineer.

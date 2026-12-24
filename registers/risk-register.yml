@@ -20,11 +20,13 @@ risks:
     owner: Cloud administrator
     decision: fix
     due: 2026-12-18
-    status: open
+    status: done
     remediation: >-
       Process change. Console work in the management account goes through the IAM Identity
       Center access portal as alex.admin, with a permission set assigned for the task and
       removed afterwards. Root is kept for break-glass only (passkey, centralised root access).
+      Root was used once more on 2026-12-12, to grant the access in R-15. The weekly scans of
+      2026-12-14 and 2026-12-21 both pass CIS 2.7.
 
   - id: R-02
     finding: IAM password policy below CIS (length under 14, no reuse prevention)
@@ -250,3 +252,21 @@ risks:
     decision: not-applicable
     reason: Amazon Bedrock is not used in any account. To revisit if an AI workload is added.
     status: open
+
+  - id: R-15
+    finding: Temporary Admin permission set in the management account, kept for the incident response lab
+    cis: ["2.14"]
+    accounts: [mgmt]
+    likelihood: Medium
+    impact: High
+    rating: High
+    e8: Restrict administrative privileges
+    ism: Guidelines for System Hardening
+    owner: Cloud administrator
+    decision: schedule
+    due: 2027-01-12
+    status: open
+    remediation: >-
+      Found by the weekly scan on 2026-12-14. Granted on 2026-12-12 to one named administrator
+      so that the lab's evidence vault can be managed without the root user. Remove it at the
+      lab's final teardown; the next weekly scan should then pass CIS 2.14 in this account.

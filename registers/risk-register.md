@@ -6,7 +6,7 @@ Rating = likelihood x impact (Low 1, Medium 2, High 3): 1-2 Low, 3-4 Medium, 6-9
 
 | ID | Finding | CIS | Accounts | L | I | Rating | E8 | Decision | Owner | Due / review | Status |
 |----|---------|-----|----------|---|---|--------|----|----------|-------|--------------|--------|
-| R-01 | Management account root user used for day-to-day console work | 2.7 | mgmt | M | H | High | Restrict administrative privileges | fix | Cloud administrator | 2026-12-18 | open |
+| R-01 | Management account root user used for day-to-day console work | 2.7 | mgmt | M | H | High | Restrict administrative privileges | fix | Cloud administrator | 2026-12-18 | done |
 | R-02 | IAM password policy below CIS (length under 14, no reuse prevention) | 2.8, 2.9 | mgmt, dev, prod | L | M | Low | none | fix | Cloud administrator | 2026-12-20 | done |
 | R-03 | IAM Access Analyzer not enabled, so resources shared outside the account go unnoticed | 2.18 | mgmt, dev, prod | M | M | Medium | none | fix | Cloud administrator | 2026-12-20 | done |
 | R-04 | No account-level S3 Block Public Access; one bucket policy mistake could expose logs or state | 3.1.4 | mgmt, dev | M | H | High | none | fix | Cloud administrator | 2026-12-20 | done |
@@ -20,6 +20,7 @@ Rating = likelihood x impact (Low 1, Medium 2, High 3): 1-2 Low, 3-4 Medium, 6-9
 | R-12 | MFA Delete not enabled on S3 buckets | 3.1.2 | mgmt, dev | L | M | Low | Regular backups | accept | Cloud administrator | 2027-03-11 | open |
 | R-13 | No server access logging on the CloudTrail bucket | 4.4 | mgmt | L | L | Low | none | accept | Cloud administrator | 2027-03-11 | open |
 | R-14 | Amazon Bedrock model invocation logging disabled | 7.4.2 | mgmt, dev, prod | L | L | Low | none | not-applicable | Cloud administrator |  | open |
+| R-15 | Temporary Admin permission set in the management account, kept for the incident response lab | 2.14 | mgmt | M | H | High | Restrict administrative privileges | schedule | Cloud administrator | 2027-01-12 | open |
 
 ## Reasons
 
